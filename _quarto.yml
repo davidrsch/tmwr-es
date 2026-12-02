@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - social-preview.png
 
 execute:
   freeze: auto
@@ -13,7 +15,15 @@ book:
     Traducción al español de "Tidy Modeling with R" de Max Kuhn y Julia Silge.
     Aprende a construir modelos con el ecosistema tidymodels siguiendo
     principios ordenados y reproducibles.
-  open-graph: true
+  image: social-preview.png
+  image-alt: "Portada de Tidy Modeling with R junto al título en español «Modelado Ordenado con R»."
+  open-graph:
+    image: social-preview.png
+    image-alt: "Portada de Tidy Modeling with R junto al título en español «Modelado Ordenado con R»."
+  twitter-card:
+    card-style: summary_large_image
+    image: social-preview.png
+    image-alt: "Portada de Tidy Modeling with R junto al título en español «Modelado Ordenado con R»."
 
   page-footer:
     left: |
