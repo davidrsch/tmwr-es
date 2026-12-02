@@ -55,7 +55,7 @@ Para abordar esto, utilizaremos la resistencia a la compresión media por mezcla
 ```{r workflow-sets-means}
 concrete <- 
    concrete %>% 
-   group_by(across(-compressive_strength)) %>% 
+   group_by(pick(-compressive_strength)) %>%
    summarize(compressive_strength = mean(compressive_strength),
              .groups = "drop")
 nrow(concrete)

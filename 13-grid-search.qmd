@@ -144,7 +144,7 @@ El paquete `r pkg(dials)` contiene funciones para diseños de hipercubo latino y
 ```{r grid-sfd-compare, eval = FALSE}
 set.seed(1303)
 mlp_param %>% 
-  grid_latin_hypercube(size = 20, original = FALSE) %>% 
+  grid_space_filling(type = "latin_hypercube", size = 20, original = FALSE) %>%
   ggplot(aes(x = .panel_x, y = .panel_y)) + 
   geom_point() +
   geom_blank() +

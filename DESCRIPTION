@@ -24,11 +24,11 @@ Imports:
     corrr,
     Cubist,
     DALEXtra,
-    dials (>= 0.0.9),
+    dials (>= 1.3.0),
     dimRed,
     discrim,
     doMC,
-    dplyr,
+    dplyr (>= 1.1.0),
     earth,
     embed (>= 0.1.5),
     fastICA,
@@ -37,6 +37,7 @@ Imports:
     ggforce,
     ggplot2,
     glmnet,
+    GPfit,
     gridExtra,
     infer,
     kableExtra (>= 1.2.1),
@@ -88,7 +89,8 @@ Imports:
     xgboost,
     yardstick
 Remotes:
-    tidymodels/learntidymodels
+    tidymodels/learntidymodels,
+    tidymodels/textrecipes
 biocViews: mixOmics
 Encoding: UTF-8
 SystemRequirements: FFmpeg (>= 3.2); with at least libx264 and lame (mp3)
