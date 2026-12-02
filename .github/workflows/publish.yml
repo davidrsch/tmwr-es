@@ -21,11 +21,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Disable renv activation for this workflow
+      - name: Move the renv profile aside during dependency installation
         run: |
-          if [ -f .Rprofile ] && grep -q 'renv/activate.R' .Rprofile; then
-            sed '/renv\/activate\.R/d' .Rprofile > .Rprofile.ci
-            mv .Rprofile.ci .Rprofile
+          if [ -f .Rprofile ]; then
+            mv .Rprofile .Rprofile.ci-disabled
           fi
 
       - name: Install OS packages
@@ -56,6 +55,12 @@ jobs:
 
       - name: Install R dependencies
         uses: r-lib/actions/setup-r-dependencies@v2.14.0
+
+      - name: Restore project helpers without renv activation
+        run: |
+          if [ -f .Rprofile.ci-disabled ]; then
+            sed '/renv\/activate\.R/d' .Rprofile.ci-disabled > .Rprofile
+          fi
 
       - name: Render book
         run: quarto render
