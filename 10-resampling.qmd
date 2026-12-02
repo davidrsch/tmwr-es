@@ -216,7 +216,7 @@ ames_folds
 ames_first_split <- ames_folds$splits[[1]]
 ```
 
-La columna denominada `splits` contiene información sobre cómo dividir los datos (similar al objeto utilizado para crear la partición de entrenamiento/prueba inicial). Si bien cada fila de "divisiones" tiene una copia incrustada de todo el conjunto de entrenamiento, R es lo suficientemente inteligente como para no hacer copias de los datos en la memoria.[^10-resampling-4] El método de impresión dentro del tibble muestra la frecuencia de cada: `r glue::backtick(gsub("split ", "", obj_sum(ames_folds$splits[[1]])))` indica que alrededor de dos mil muestras están en el conjunto de análisis y `r nrow(assessment(ames_first_split))` están en ese conjunto de evaluación en particular.
+La columna denominada `splits` contiene información sobre cómo dividir los datos (similar al objeto utilizado para crear la partición de entrenamiento/prueba inicial). Si bien cada fila de "divisiones" tiene una copia incrustada de todo el conjunto de entrenamiento, R es lo suficientemente inteligente como para no hacer copias de los datos en la memoria.[^10-resampling-4] El método de impresión dentro del tibble muestra la frecuencia de cada: `r glue::backtick(gsub("split ", "", tibble::obj_sum(ames_folds$splits[[1]])))` indica que alrededor de dos mil muestras están en el conjunto de análisis y `r nrow(assessment(ames_first_split))` están en ese conjunto de evaluación en particular.
 
 [^10-resampling-4]: Para comprobarlo usted mismo, intente ejecutar `lobstr::obj_size(ames_folds)` y `lobstr::obj_size(ames_train)`. El tamaño del objeto de remuestreo es mucho menor que diez veces el tamaño de los datos originales.
 
