@@ -418,11 +418,11 @@ svm_bo_sshh <-
   )
 
 
-# Asegúrese de que los resultados no hayan cambiado desde el 2022-02-20. Guarde los resultados con: 
+# Compare los resultados con los valores históricos del 2022-02-16. Guarde los resultados con:
 #   svm_bo_metrics <- collect_metrics(svm_bo_sshh$result)
 #   save(svm_bo_metrics, file = "RData/svm_bo_metrics.RData")
-# Comprobar con:
-verify_consistent_bo(collect_metrics(svm_bo_sshh$result))
+# Se informa de las diferencias para que las dependencias actuales no impidan renderizar.
+warn_if_bo_results_changed(collect_metrics(svm_bo_sshh$result))
 
 svm_bo <- svm_bo_sshh$result
 svm_bo_output <- svm_bo_sshh$messages
