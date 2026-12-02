@@ -342,7 +342,7 @@ Cuando solo se considera la predicción media de $R^2$, un valor de parámetro d
 #| tbl-cap: "Mejora esperada para los dos parámetros de ajuste candidatos."
 
 small_pred %>% 
-  select(`Parameter Value` = x, Mean = .mean, `Std Dev` = .sd, `Expected Improvment` = exp_imp) %>% 
+  select(`Valor del parámetro` = x, Media = .mean, `Desv. estándar` = .sd, `Mejora esperada` = exp_imp) %>%
   as.data.frame() %>% 
   format(digits = 4, scientific = FALSE) %>% 
   kable() %>% 
@@ -418,11 +418,11 @@ svm_bo_sshh <-
   )
 
 
-# Compare los resultados con los valores históricos del 2022-02-16. Guarde los resultados con:
+# Asegúrese de que los resultados no hayan cambiado desde el 2022-02-16. Guarde los resultados con:
 #   svm_bo_metrics <- collect_metrics(svm_bo_sshh$result)
 #   save(svm_bo_metrics, file = "RData/svm_bo_metrics.RData")
-# Se informa de las diferencias para que las dependencias actuales no impidan renderizar.
-warn_if_bo_results_changed(collect_metrics(svm_bo_sshh$result))
+# Comprobar con:
+verify_consistent_bo(collect_metrics(svm_bo_sshh$result))
 
 svm_bo <- svm_bo_sshh$result
 svm_bo_output <- svm_bo_sshh$messages

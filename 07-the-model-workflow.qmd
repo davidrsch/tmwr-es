@@ -244,7 +244,7 @@ parametric_workflow <-
   add_model(parametric_spec, 
             formula = Surv(futime, fustat) ~ age + strata(rx))
 
-parametric_fit <- fit(parametric_workflow, data = ovarian)
+parametric_fit <- fit(parametric_workflow, data = survival::ovarian)
 parametric_fit
 ```
 

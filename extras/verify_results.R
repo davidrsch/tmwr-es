@@ -1,13 +1,14 @@
-# These functions compare current results with historical snapshots.
+# These functions make sure that our results have not changed so that the interpretation
+# in the text is not incorrect.
 
-warn_if_bo_results_changed <- function(x) {
+verify_consistent_bo <- function(x) {
   # initial results generated on 2022-02-16
   load("RData/svm_bo_metrics.RData")
   bo_check <- all.equal(x, svm_bo_metrics, tolerance = 0.01)
   if (!isTRUE(bo_check)) {
     msg <- "These Bayesian optimization results don't match the previous values.:\n"
     msg <- paste0(msg, paste0(bo_check, collapse = "\n"))
-    rlang::warn(msg)
+    rlang::abort(msg)
   }
   invisible(NULL)
 }

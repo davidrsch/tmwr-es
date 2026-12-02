@@ -124,7 +124,7 @@ ames_val_split <- initial_validation_split(ames, prop = c(0.6, 0.2))
 ames_val_split
 ```
 
-Al imprimir la división ahora se muestra el tamaño del conjunto de entrenamiento. (`r format(nrow(training(ames_val_split)), big.mark = ",")`), del conjunto de validación (`r format(nrow(validation(ames_val_split)), big.mark = ",")`), y del conjunto de prueba ((`r format(nrow(testing(ames_val_split)), big.mark = ",")`).
+Al imprimir la división ahora se muestra el tamaño del conjunto de entrenamiento (`r format(nrow(training(ames_val_split)), big.mark = ",")`), del conjunto de validación (`r format(nrow(validation(ames_val_split)), big.mark = ",")`) y del conjunto de prueba (`r format(nrow(testing(ames_val_split)), big.mark = ",")`).
 
 Para obtener los datos de entrenamiento, validación y prueba, se utiliza la misma sintaxis:
 
