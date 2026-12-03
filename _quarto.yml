@@ -93,6 +93,7 @@ lang: es
 
 format:
   html:
+    canonical-url: true
     css: [style.css, TMwR.css]
     code-link: true
     cache: true
