@@ -240,7 +240,7 @@ num_combos <-
   nrow()
 ```
 
-Para demostrar algo de sintaxis, usemos funciones tidyverse para leer datos que podrían usarse en el modelado. El conjunto de datos proviene del portal de datos de la ciudad de Chicago y contiene datos diarios sobre el número de pasajeros de las estaciones de trenes elevados de la ciudad. El conjunto de datos tiene columnas para:
+Para demostrar algo de sintaxis, usemos funciones tidyverse para leer una copia local de los datos del portal de Chicago, incluida en `chi.csv`. Esta copia permite renderizar el capítulo sin depender de un endpoint de descarga externo. El conjunto contiene datos diarios sobre el número de pasajeros de las estaciones de trenes elevados de la ciudad y tiene columnas para:
 
 -   el identificador de la estación (númerico)
 -   el nombre de la estación (texto)
@@ -264,11 +264,11 @@ El código tidyverse para estos pasos es:
 library(tidyverse)
 library(lubridate)
 
-url <- "https://data.cityofchicago.org/api/views/5neh-572f/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+data_file <- "chi.csv"
 
 all_stations <- 
   # Paso 1: leer los datos.
-  read_csv(url) %>% 
+  read_csv(data_file) %>%
   # Paso 2: filtrar columnas y cambiar el nombre de la estación
   dplyr::select(station = stationname, date, rides) %>% 
   # Paso 3: convierta el campo de fecha de caracteres a una codificación de fecha.
